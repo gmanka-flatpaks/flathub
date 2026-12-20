@@ -1,0 +1,33 @@
+id: io.mpv.Mpv.plugin.syncplay
+branch: stable
+runtime: io.mpv.Mpv
+runtime-version: stable
+sdk: org.freedesktop.Sdk//26.08
+build-extension: true
+separate-locales: false
+build-options:
+  prefix: /app/plugins/syncplay
+modules:
+  - name: syncplay
+    buildsystem: simple
+    sources:
+      - type: archive
+        url: https://github.com/Syncplay/syncplay/archive/refs/tags/v1.7.6.tar.gz
+        sha256: f9d4e4b6d273f08e0c8df3171805c405d8b5d141d4d54f88f391cb645788f6a3
+        x-checker-data:
+          type: anitya
+          is-main-source: true
+          release-url-template: https://github.com/Syncplay/syncplay/releases/tag/v$version
+          project-id: 371621
+          stable-only: true
+          url-template: https://github.com/Syncplay/syncplay/archive/refs/tags/v$version.tar.gz
+      - type: file
+        path: main.lua
+      - type: file
+        path: io.mpv.Mpv.plugin.syncplay.metainfo.xml
+      - python-sources.yml
+    build-commands:
+      - pip3 install --target=$FLATPAK_DEST/lib/syncplay --no-index --find-links=. --requirement=requirements.txt PySide6-Essentials
+      - cp -r syncplay syncplayClient.py $FLATPAK_DEST/lib/syncplay/
+      - install -Dm644 main.lua $FLATPAK_DEST/main.lua
+      - install -Dm644 $FLATPAK_ID.metainfo.xml -t $FLATPAK_DEST/share/metainfo
