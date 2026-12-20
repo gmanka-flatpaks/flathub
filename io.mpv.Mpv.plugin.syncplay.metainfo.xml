@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="addon">
+  <id>io.mpv.Mpv.plugin.syncplay</id>
+  <extends>io.mpv.Mpv</extends>
+  <name>Syncplay</name>
+  <summary>Client/server to synchronize media playback on mpv/VLC/MPC-HC/MPC-BE on many computers</summary>
+  <developer id="pl.syncplay">
+    <name>Syncplay</name>
+  </developer>
+  <metadata_license>CC0-1.0</metadata_license>
+  <project_license>Apache-2.0</project_license>
+  <description>
+    <p>
+      Syncplay synchronises the position and play state of multiple media players so that the viewers can watch the same thing at the same time. This means that when one person pauses/unpauses playback or seeks (jumps position) within their media player then this will be replicated across all media players connected to the same server and in the same &apos;room&apos; (viewing session). When a new person joins they will also be synchronised. Syncplay also includes text-based chat so you can discuss a video as you watch it (or you could use third-party Voice over IP software to talk over a video).
+    </p>
+  </description>
+  <url type="homepage">https://syncplay.pl/</url>
+  <releases>
+    <release version="1.7.6" date="2026-08-05">
+      <url>https://github.com/Syncplay/syncplay/releases/tag/v1.7.6</url>
+    </release>
+  </releases>
+</component>
